@@ -1,0 +1,147 @@
+/* ===== 1. Colours and basic reset ===== */
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --accent: #f59e0b;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --bg: #f5f6fb;
+    --white: #ffffff;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== 2. Navigation bar ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 6%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo { font-size: 1.7rem; font-weight: 800; }
+.logo span { color: var(--primary); }
+
+.nav-links, .nav-buttons { display: flex; gap: 1.2rem; }
+.nav-links a:hover { color: var(--primary); }
+
+/* ===== 3. Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.3rem;
+    background: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline { background: transparent; color: var(--primary); }
+.btn-outline:hover { color: var(--white); }
+
+/* ===== 4. Hero and search ===== */
+.hero {
+    text-align: center;
+    padding: 5rem 6%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+}
+
+.hero h1 { font-size: 2.8rem; margin-bottom: 0.5rem; }
+
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    max-width: 900px;
+    margin: 2rem auto 0;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.search-bar input, .search-bar select {
+    flex: 1 1 180px;
+    padding: 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* ===== 5. Sections and cards ===== */
+.section { padding: 3.5rem 6%; }
+.section h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: 0.25s;
+}
+
+.card:hover { transform: translateY(-6px); }
+
+.card-image {
+    font-size: 4rem;
+    text-align: center;
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.category { color: var(--primary); font-weight: 600; font-size: 0.85rem; }
+.card .btn { margin-top: 1rem; }
+
+/* ===== 6. Call to action and footer ===== */
+.cta { text-align: center; padding: 3.5rem 6%; background: #fef3c7; }
+.cta h2 { margin-bottom: 1.2rem; }
+
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--text);
+    color: var(--white);
+}
+
+/* ===== 7. Mobile screens ===== */
+@media (max-width: 700px) {
+    .navbar { flex-direction: column; position: static; }
+    .hero { padding: 3rem 5%; }
+    .hero h1 { font-size: 2rem; }
+}

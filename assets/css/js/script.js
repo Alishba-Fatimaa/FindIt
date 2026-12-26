@@ -33,3 +33,6 @@ if (searchForm && searchInput) {
             "pages/search.php?q=" + encodeURIComponent(searchText);
     });
 }
+
+// 3. Welcome Message
+console.log("FindIt website is ready!");

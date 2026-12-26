@@ -113,5 +113,7 @@
         <p>&copy; 2026 FindIt. Helping belongings get home.</p>
     </footer>
 
+    <script src="assets/js/script.js"></script>
+
 </body>
 </html>

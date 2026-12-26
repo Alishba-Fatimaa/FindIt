@@ -1,0 +1,14 @@
+
+// ===================================
+// FINDIT - MAIN JAVASCRIPT
+// ===================================
+
+// 1. Mobile Navigation Menu
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+    });
+}

@@ -12,3 +12,24 @@ if (menuToggle && navLinks) {
         navLinks.classList.toggle("active");
     });
 }
+
+// 2. Search Functionality
+const searchForm = document.querySelector("#searchForm");
+const searchInput = document.querySelector("#searchInput");
+
+if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const searchText = searchInput.value.trim();
+
+        if (searchText === "") {
+            alert("Please enter an item to search for.");
+            return;
+        }
+
+        // Send the search to the PHP search page
+        window.location.href =
+            "pages/search.php?q=" + encodeURIComponent(searchText);
+    });
+}

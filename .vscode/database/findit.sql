@@ -39,3 +39,16 @@ CREATE TABLE found_items (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE claims (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    found_item_id INT NOT NULL,
+    claimant_id INT NOT NULL,
+    message TEXT NOT NULL,
+    proof TEXT NOT NULL,
+    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (found_item_id, claimant_id),
+    FOREIGN KEY (found_item_id) REFERENCES found_items(id) ON DELETE CASCADE,
+    FOREIGN KEY (claimant_id) REFERENCES users(id) ON DELETE CASCADE
+);

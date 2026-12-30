@@ -7,3 +7,17 @@
     box-shadow: var(--shadow);
     text-align: center;
 }
+
+.form-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.form-box input {
+    padding: 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+}

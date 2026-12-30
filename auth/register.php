@@ -27,3 +27,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (strlen($phone) > 20) $errors[] = "Phone number is too long.";
     if (strlen($password) < 8) $errors[] = "Password needs at least 8 characters.";
     if ($password !== $confirm) $errors[] = "Passwords do not match.";
+
+    // 2. Is the email already used?
+    if (!$errors) {
+        $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+        $stmt->execute([$email]);
+        if ($stmt->fetch()) $errors[] = "This email is already registered.";
+    }

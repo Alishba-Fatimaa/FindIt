@@ -31,3 +31,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FindIt</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/forms.css">
+</head>
+<body>
+    <main class="form-box">
+        <a href="../index.php" class="logo">Find<span>It</span></a>
+
+        <?php if (isset($_SESSION["user_id"])): ?>
+            <h1>Welcome, <?= htmlspecialchars($_SESSION["user_name"]) ?>!</h1>
+            <form method="POST" action="logout.php">
+                <input type="hidden" name="token" value="<?= $_SESSION["token"] ?>">
+                <button type="submit" class="btn">Logout</button>
+            </form>
+        <?php else: ?>
+            <h1>Login</h1>
+            <p class="error"><?= htmlspecialchars($error) ?></p>
+            <form method="POST">
+                <input type="hidden" name="token" value="<?= $_SESSION["token"] ?>">
+                <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($email) ?>" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <p>No account? <a href="register.php">Register</a></p>
+        <?php endif; ?>
+    </main>
+</body>
+</html>

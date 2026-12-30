@@ -65,3 +65,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <?php if ($success): ?>
             <p class="success">Account created successfully!</p>
         <?php endif; ?>
+
+        <form method="POST">
+            <input type="hidden" name="token" value="<?= $_SESSION["token"] ?>">
+            <input type="text" name="name" placeholder="Full name" value="<?= htmlspecialchars($name) ?>" required>
+            <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($email) ?>" required>
+            <input type="text" name="phone" placeholder="Phone (optional)" value="<?= htmlspecialchars($phone) ?>">
+            <input type="password" name="password" placeholder="Password (min 8 characters)" minlength="8" required>
+            <input type="password" name="confirm" placeholder="Confirm password" required>
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </main>
+</body>
+</html>

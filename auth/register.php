@@ -10,3 +10,20 @@ if (empty($_SESSION["token"])) {
 $errors = [];
 $success = false;
 $name = $email = $phone = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name     = trim($_POST["name"] ?? "");
+    $email    = trim($_POST["email"] ?? "");
+    $phone    = trim($_POST["phone"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $confirm  = $_POST["confirm"] ?? "";
+
+    // 1. Validate
+    if (!hash_equals($_SESSION["token"], $_POST["token"] ?? "")) {
+        $errors[] = "Session expired. Please try again.";
+    }
+    if ($name === "" || strlen($name) > 100) $errors[] = "Enter your name (up to 100 characters).";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Enter a valid email.";
+    if (strlen($phone) > 20) $errors[] = "Phone number is too long.";
+    if (strlen($password) < 8) $errors[] = "Password needs at least 8 characters.";
+    if ($password !== $confirm) $errors[] = "Passwords do not match.";

@@ -44,3 +44,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FindIt</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/forms.css">
+</head>
+<body>
+    <main class="form-box">
+        <a href="../index.php" class="logo">Find<span>It</span></a>
+        <h1>Create account</h1>
+
+        <?php foreach ($errors as $error): ?>
+            <p class="error"><?= htmlspecialchars($error) ?></p>
+        <?php endforeach; ?>
+
+        <?php if ($success): ?>
+            <p class="success">Account created successfully!</p>
+        <?php endif; ?>

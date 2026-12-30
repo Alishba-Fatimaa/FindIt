@@ -34,3 +34,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt->execute([$email]);
         if ($stmt->fetch()) $errors[] = "This email is already registered.";
     }
+
+    // 3. Save the user
+    if (!$errors) {
+        $stmt = $pdo->prepare("INSERT INTO users (name, email, password, phone) VALUES (?, ?, ?, ?)");
+        $stmt->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT), $phone]);
+        $success = true;
+        $name = $email = $phone = "";
+    }
+}
+?>

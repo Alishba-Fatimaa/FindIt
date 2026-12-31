@@ -7,3 +7,19 @@ $categories = ["Electronics", "Accessories", "Documents", "Bags", "Clothing", "B
 $errors = [];
 $data = ["item_name" => "", "category" => "", "description" => "",
          "location" => "", "date_lost" => "", "private_details" => ""];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    foreach ($data as $key => $value) {
+        $data[$key] = trim($_POST[$key] ?? "");
+    }
+
+    // 1. Validate the text fields
+    if (!hash_equals($_SESSION["token"], $_POST["token"] ?? "")) $errors[] = "Session expired. Try again.";
+    if ($data["item_name"] === "" || strlen($data["item_name"]) > 100) $errors[] = "Enter an item name (up to 100 characters).";
+    if (!in_array($data["category"], $categories)) $errors[] = "Choose a category.";
+    if ($data["description"] === "") $errors[] = "Add a description.";
+    if ($data["location"] === "" || strlen($data["location"]) > 150) $errors[] = "Enter a location (up to 150 characters).";
+    $date = DateTime::createFromFormat("Y-m-d", $data["date_lost"]);
+    if (!$date || $date->format("Y-m-d") !== $data["date_lost"] || $data["date_lost"] > date("Y-m-d")) {
+        $errors[] = "Enter a valid date that is not in the future.";
+    }

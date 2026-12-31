@@ -41,3 +41,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
     }
+
+    // 3. Save the photo and the report
+    if (!$errors && $extension) {
+        $photo = bin2hex(random_bytes(16)) . "." . $extension;
+        if (!move_uploaded_file($file["tmp_name"], __DIR__ . "/../uploads/lost/" . $photo)) {
+            $errors[] = "Could not save the photo.";
+        }
+    }

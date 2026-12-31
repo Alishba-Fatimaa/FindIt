@@ -23,3 +23,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!$date || $date->format("Y-m-d") !== $data["date_lost"] || $data["date_lost"] > date("Y-m-d")) {
         $errors[] = "Enter a valid date that is not in the future.";
     }
+
+    // 2. Check the photo, if one was chosen
+    $photo = null;
+    $file = $_FILES["photo"] ?? null;
+    $extension = "";
+    if ($file && $file["error"] !== UPLOAD_ERR_NO_FILE) {
+        $types = ["image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp"];
+        if ($file["error"] !== UPLOAD_ERR_OK || $file["size"] > 2 * 1024 * 1024) {
+            $errors[] = "Photo upload failed. Maximum size is 2 MB.";
+        } else {
+            $type = mime_content_type($file["tmp_name"]);
+            if (isset($types[$type])) {
+                $extension = $types[$type];
+            } else {
+                $errors[] = "Photo must be JPG, PNG or WEBP.";
+            }
+        }
+    }

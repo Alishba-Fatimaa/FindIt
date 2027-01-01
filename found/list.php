@@ -24,3 +24,8 @@ if ($location !== "") {
     $sql .= " AND location LIKE ?";
     $params[] = "%$location%";
 }
+
+$stmt = $pdo->prepare($sql . " ORDER BY created_at DESC");
+$stmt->execute($params);
+$items = $stmt->fetchAll();
+?>

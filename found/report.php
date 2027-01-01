@@ -62,3 +62,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 function old($data, $key) {
     return htmlspecialchars($data[$key]);
 }
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item - FindIt</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/forms.css">
+</head>

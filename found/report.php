@@ -80,3 +80,23 @@ function old($data, $key) {
         <?php foreach ($errors as $error): ?>
             <p class="error"><?= $error ?></p>
         <?php endforeach; ?>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="token" value="<?= $_SESSION["token"] ?>">
+            <input type="text" name="item_name" placeholder="Item name" value="<?= old($data, "item_name") ?>" required>
+            <select name="category" required>
+                <option value="">Choose category</option>
+                <?php foreach ($categories as $category): ?>
+                    <option <?= $data["category"] === $category ? "selected" : "" ?>><?= $category ?></option>
+                <?php endforeach; ?>
+            </select>
+            <textarea name="description" placeholder="Public description (don't reveal secret marks)" required><?= old($data, "description") ?></textarea>
+            <input type="text" name="location" placeholder="Where did you find it?" value="<?= old($data, "location") ?>" required>
+            <input type="date" name="date_found" max="<?= date("Y-m-d") ?>" value="<?= old($data, "date_found") ?>" required>
+            <textarea name="private_details" placeholder="Private details to verify the owner"><?= old($data, "private_details") ?></textarea>
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
+            <button type="submit" class="btn">Submit Report</button>
+        </form>
+    </main>
+</body>
+</html>

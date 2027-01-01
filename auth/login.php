@@ -2,6 +2,12 @@
 session_start();
 require __DIR__ . "/../config/database.php";
 
+// Already logged in? Go straight to the dashboard
+if (isset($_SESSION["user_id"])) {
+    header("Location: ../dashboard/index.php");
+    exit;
+}
+
 if (empty($_SESSION["token"])) {
     $_SESSION["token"] = bin2hex(random_bytes(32));
 }

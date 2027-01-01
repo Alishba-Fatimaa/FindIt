@@ -42,3 +42,21 @@ $items = $stmt->fetchAll();
         <a href="../index.php" class="logo">Find<span>It</span></a>
         <a href="../dashboard/index.php" class="btn">Dashboard</a>
     </header>
+
+    <section class="section">
+        <h2>Found Items</h2>
+        <form class="search-bar" method="GET" style="margin-bottom: 2rem">
+            <input type="text" name="keyword" placeholder="Name or keyword" value="<?= htmlspecialchars($keyword) ?>">
+            <select name="category">
+                <option value="">All categories</option>
+                <?php foreach ($categories as $option): ?>
+                    <option <?= $category === $option ? "selected" : "" ?>><?= $option ?></option>
+                <?php endforeach; ?>
+            </select>
+            <input type="text" name="location" placeholder="Location" value="<?= htmlspecialchars($location) ?>">
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        <?php if (!$items): ?>
+            <p style="text-align:center">No items found.</p>
+        <?php endif; ?>

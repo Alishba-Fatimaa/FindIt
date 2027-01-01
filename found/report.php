@@ -72,3 +72,11 @@ function old($data, $key) {
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/forms.css">
 </head>
+<body>
+    <main class="form-box">
+        <a href="../dashboard/index.php" class="logo">Find<span>It</span></a>
+        <h1>Report Found Item</h1>
+
+        <?php foreach ($errors as $error): ?>
+            <p class="error"><?= $error ?></p>
+        <?php endforeach; ?>

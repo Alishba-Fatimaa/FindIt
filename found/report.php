@@ -23,3 +23,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!$date || $date->format("Y-m-d") !== $data["date_found"] || $data["date_found"] > date("Y-m-d")) {
         $errors[] = "Enter a valid date that is not in the future.";
     }
+
+    // 2. Check the photo (required for found items)
+    $file = $_FILES["photo"] ?? null;
+    $types = ["image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp"];
+    $extension = "";
+    if (!$file || $file["error"] !== UPLOAD_ERR_OK || $file["size"] > 2 * 1024 * 1024) {
+        $errors[] = "Add a photo (maximum 2 MB).";
+    } else {
+        $type = mime_content_type($file["tmp_name"]);
+        if (isset($types[$type])) {
+            $extension = $types[$type];
+        } else {
+            $errors[] = "Photo must be JPG, PNG or WEBP.";
+        }
+    }

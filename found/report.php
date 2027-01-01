@@ -46,3 +46,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $errors[] = "Could not save the photo.";
         }
     }
+
+    if (!$errors) {
+        $stmt = $pdo->prepare(
+            "INSERT INTO found_items (user_id, item_name, category, description, location, date_found, photo, private_details)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+        );
+        $stmt->execute([$_SESSION["user_id"], $data["item_name"], $data["category"], $data["description"],
+                        $data["location"], $data["date_found"], $photo, $data["private_details"]]);
+        header("Location: ../dashboard/index.php");
+        exit;
+    }
+}
+
+function old($data, $key) {
+    return htmlspecialchars($data[$key]);
+}

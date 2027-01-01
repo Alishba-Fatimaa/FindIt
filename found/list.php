@@ -10,3 +10,17 @@ $location = trim((string) filter_input(INPUT_GET, "location"));
 $sql = "SELECT id, item_name, category, description, location, date_found, photo
         FROM found_items WHERE status = 'active'";
 $params = [];
+
+if ($keyword !== "") {
+    $sql .= " AND (item_name LIKE ? OR description LIKE ?)";
+    $params[] = "%$keyword%";
+    $params[] = "%$keyword%";
+}
+if ($category !== "") {
+    $sql .= " AND category = ?";
+    $params[] = $category;
+}
+if ($location !== "") {
+    $sql .= " AND location LIKE ?";
+    $params[] = "%$location%";
+}

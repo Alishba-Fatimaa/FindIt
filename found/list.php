@@ -29,3 +29,16 @@ $stmt = $pdo->prepare($sql . " ORDER BY created_at DESC");
 $stmt->execute($params);
 $items = $stmt->fetchAll();
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Found Items - FindIt</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="../index.php" class="logo">Find<span>It</span></a>
+        <a href="../dashboard/index.php" class="btn">Dashboard</a>
+    </header>

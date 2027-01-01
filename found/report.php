@@ -38,3 +38,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $errors[] = "Photo must be JPG, PNG or WEBP.";
         }
     }
+
+    // 3. Save the photo and the report
+    if (!$errors) {
+        $photo = bin2hex(random_bytes(16)) . "." . $extension;
+        if (!move_uploaded_file($file["tmp_name"], __DIR__ . "/../uploads/found/" . $photo)) {
+            $errors[] = "Could not save the photo.";
+        }
+    }

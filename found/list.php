@@ -60,3 +60,20 @@ $items = $stmt->fetchAll();
         <?php if (!$items): ?>
             <p style="text-align:center">No items found.</p>
         <?php endif; ?>
+
+        <div class="card-grid">
+            <?php foreach ($items as $item): ?>
+                <article class="card">
+                    <img src="../uploads/found/<?= htmlspecialchars($item["photo"]) ?>" alt="Item photo"
+                         style="width:100%; height:180px; object-fit:cover; border-radius:10px">
+                    <h3><?= htmlspecialchars($item["item_name"]) ?></h3>
+                    <p class="category"><?= htmlspecialchars($item["category"]) ?></p>
+                    <p><?= htmlspecialchars(substr($item["description"], 0, 80)) ?></p>
+                    <p>📍 <?= htmlspecialchars($item["location"]) ?> · <?= date("d M Y", strtotime($item["date_found"])) ?></p>
+                    <a href="view.php?id=<?= $item["id"] ?>" class="btn">View Details</a>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
+</body>
+</html>
